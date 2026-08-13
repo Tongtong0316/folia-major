@@ -592,6 +592,8 @@ export default {
     "enableNowPlaying": "启用 Now Playing",
     "enableNowPlayingDesc": "开启后首页显示舞台入口，并通过本机 localhost 连接 now-playing 服务。",
     "nowPlayingFixedConnectionDesc": "固定连接 ws://localhost:9863/api/ws/lyric，请先在本机启动 now-playing 服务。",
+    "nowPlayingPort": "Now Playing 端口",
+    "nowPlayingPortHint": "默认 14224。连接 ws://localhost:<端口>/api/ws/lyric，修改后会在几秒内自动重连。",
 
     "stageAddress": "Stage 地址",
     "copyStageAddress": "复制地址",

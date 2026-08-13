@@ -9,9 +9,9 @@ import { buildStageEntryKey, getStageLyricsTimelineBounds } from '../utils/appSt
 import { isStagePlaybackSong } from '../utils/appPlaybackGuards';
 import {
     buildNowPlayingContentLoadKey,
+    buildNowPlayingProgressUrl,
     clampNowPlayingTimeSec,
     NOW_PLAYING_PROGRESS_POLL_INTERVAL_MS,
-    NOW_PLAYING_PROGRESS_QUERY_URL,
     parseNowPlayingProgressResponseMs,
     resolveNowPlayingAnchorTime,
     shouldApplyNowPlayingProgressCorrection,
@@ -477,7 +477,7 @@ export function useStagePlaybackController({
         }));
 
         try {
-            const response = await fetch(NOW_PLAYING_PROGRESS_QUERY_URL, { cache: 'no-store' });
+            const response = await fetch(buildNowPlayingProgressUrl(), { cache: 'no-store' });
             if (!response.ok) {
                 throw new Error(`HTTP ${response.status}`);
             }

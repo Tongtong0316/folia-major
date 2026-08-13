@@ -10,6 +10,7 @@ import VisPlayground from '../visualizer/VisPlayground';
 import { VISUALIZER_REGISTRY, getVisualizerModeLabel } from '../visualizer/registry';
 import ThemePark from './ThemePark';
 import LyricFilterSettingsModal from './LyricFilterSettingsModal';
+import NowPlayingPortField from './NowPlayingPortField';
 import AppearanceSettingsSubview from './settings/AppearanceSettingsSubview';
 import DesktopSettingsSubview from './settings/DesktopSettingsSubview';
 import GeneralSettingsSubview from './settings/GeneralSettingsSubview';
@@ -1665,6 +1666,9 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
                                                 {(stageStatus.modeEnabled ?? false) && (
                                                     <div className="space-y-3">
                                                         <div className="rounded-xl border border-white/10 bg-white/5 p-3 space-y-3">
+                                                            <NowPlayingPortField isElectron={isElectron} />
+                                                        </div>
+                                                        <div className="rounded-xl border border-white/10 bg-white/5 p-3 space-y-3">
                                                             <div className="text-[10px] uppercase tracking-[0.16em] opacity-40" style={{ color: 'var(--text-secondary)' }}>
                                                                 舞台来源
                                                             </div>
@@ -1696,9 +1700,6 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
                                                                 </div>
                                                                 <div className="text-sm" style={{ color: 'var(--text-primary)' }}>
                                                                     连接状态：{nowPlayingStatusLabel}
-                                                                </div>
-                                                                <div className="text-[11px] opacity-50" style={{ color: 'var(--text-secondary)' }}>
-                                                                    固定连接 `ws://localhost:9863/api/ws/lyric`，请先在本机启动 now-playing 服务。
                                                                 </div>
                                                             </div>
                                                         ) : (
@@ -2203,13 +2204,14 @@ const SettingsModal: React.FC<SettingsModalProps> = ({
                                                     </button>
                                                 </div>
                                                 {enableNowPlayingStage && (
-                                                    <div className="rounded-xl border border-white/10 bg-white/5 p-3 space-y-2">
+                                                    <div className="rounded-xl border border-white/10 bg-white/5 p-3 space-y-3">
                                                         <div className="text-[10px] uppercase tracking-[0.16em] opacity-40" style={{ color: 'var(--text-secondary)' }}>
                                                             Now Playing
                                                         </div>
                                                         <div className="text-sm" style={{ color: 'var(--text-primary)' }}>
                                                             连接状态：{nowPlayingStatusLabel}
                                                         </div>
+                                                        <NowPlayingPortField isElectron={isElectron} />
                                                     </div>
                                                 )}
                                             </div>

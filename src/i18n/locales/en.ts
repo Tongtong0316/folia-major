@@ -591,6 +591,8 @@ export default {
     "enableNowPlaying": "Enable Now Playing",
     "enableNowPlayingDesc": "When enabled, the home page shows a Stage entry point and connects via localhost to the now-playing service.",
     "nowPlayingFixedConnectionDesc": "Connects to ws://localhost:9863/api/ws/lyric. Start the now-playing service on your machine first.",
+    "nowPlayingPort": "Now Playing Port",
+    "nowPlayingPortHint": "Default 14224. Connects to ws://localhost:<port>/api/ws/lyric. Changes take effect within a few seconds (auto-reconnect).",
 
     "stageAddress": "Stage Address",
     "stageSession": "Current Session",

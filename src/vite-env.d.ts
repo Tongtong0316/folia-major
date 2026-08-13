@@ -438,6 +438,8 @@ declare global {
     electron?: {
       getSettings: () => Promise<any>;
       saveSettings: (key: string, value: any) => Promise<any>;
+      getNowPlayingPort: () => Promise<number>;
+      saveNowPlayingPort: (port: number) => Promise<boolean>;
       setAppLocale: (localeKey: 'en' | 'zh-CN' | 'in') => Promise<string>;
       getCacheDirectory: () => Promise<ElectronCacheDirectoryResult>;
       chooseCacheDirectory: () => Promise<ElectronCacheDirectoryResult>;

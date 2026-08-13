@@ -569,6 +569,8 @@ export default {
     "enableNowPlaying": "Aktifkan Now Playing",
     "enableNowPlayingDesc": "Saat diaktifkan, halaman beranda menampilkan titik masuk Stage dan terhubung melalui localhost ke layanan now-playing.",
     "nowPlayingFixedConnectionDesc": "Terhubung ke ws://localhost:9863/api/ws/lyric. Mulai layanan now-playing di mesin Anda terlebih dahulu.",
+    "nowPlayingPort": "Port Now Playing",
+    "nowPlayingPortHint": "Default 14224. Terhubung ke ws://localhost:<port>/api/ws/lyric. Perubahan diterapkan dalam beberapa detik (re otomatis).",
 
     "stageAddress": "Alamat Stage",
     "stageSession": "Sesi Saat Ini",

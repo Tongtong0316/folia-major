@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { NowPlayingConnectionStatus, StageSource, StageStatus, Theme } from '../../../types';
 import type { NavidromeServerProfile } from '../../../types/navidrome';
 import type { ObsBrowserSourceStatus } from '../../../types/obsBrowserSource';
+import NowPlayingPortField from '../NowPlayingPortField';
 
 // src/components/modal/settings/IntegrationSettingsSubview.tsx
 // Integration settings for Discord, Stage, Now Playing, OBS, and Navidrome.
@@ -329,16 +330,14 @@ const IntegrationSettingsSubview: React.FC<IntegrationSettingsSubviewProps> = ({
                                 </div>
 
                                 {stageSource === 'now-playing' ? (
-                                    <div className={`rounded-xl border p-3 space-y-2 ${settingsCardClass}`}>
+                                    <div className={`rounded-xl border p-3 space-y-3 ${settingsCardClass}`}>
                                         <div className="text-[10px] uppercase tracking-[0.16em] opacity-40" style={{ color: 'var(--text-secondary)' }}>
                                             Now Playing
                                         </div>
                                         <div className="text-sm" style={{ color: 'var(--text-primary)' }}>
                                             {t("options.nowPlayingStatusLabel", { status: nowPlayingStatusLabel })}
                                         </div>
-                                        <div className="text-[11px] opacity-50" style={{ color: 'var(--text-secondary)' }}>
-                                            {t('options.nowPlayingFixedConnectionDesc')}
-                                        </div>
+                                        <NowPlayingPortField isElectron={isElectron} />
                                     </div>
                                 ) : (
                                     <>
@@ -437,13 +436,14 @@ const IntegrationSettingsSubview: React.FC<IntegrationSettingsSubviewProps> = ({
                             </button>
                         </div>
                         {enableNowPlayingStage && (
-                            <div className={`rounded-xl border p-3 space-y-2 ${settingsCardClass}`}>
+                            <div className={`rounded-xl border p-3 space-y-3 ${settingsCardClass}`}>
                                 <div className="text-[10px] uppercase tracking-[0.16em] opacity-40" style={{ color: 'var(--text-secondary)' }}>
                                     Now Playing
                                 </div>
                                 <div className="text-sm" style={{ color: 'var(--text-primary)' }}>
                                     {t("options.nowPlayingStatusLabel", { status: nowPlayingStatusLabel })}
                                 </div>
+                                <NowPlayingPortField isElectron={isElectron} />
                             </div>
                         )}
                     </div>

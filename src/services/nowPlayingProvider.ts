@@ -1,6 +1,6 @@
 import type { NowPlayingConnectionStatus, NowPlayingLyricPayload, NowPlayingTrackSnapshot } from '../types';
+import { buildNowPlayingWsUrl, loadNowPlayingPort } from '../utils/nowPlayingConfig';
 
-export const NOW_PLAYING_WS_URL = 'ws://localhost:9863/api/ws/lyric';
 const NOW_PLAYING_RECONNECT_DELAY_MS = 2000;
 
 type NowPlayingTrackMessage = {
@@ -292,13 +292,17 @@ export class NowPlayingProvider {
         }
     }
 
-    private openSocket() {
+    private async openSocket() {
         if (this.stopped || this.socket) {
             return;
         }
 
         this.updateConnectionStatus('connecting');
-        const socket = new WebSocket(NOW_PLAYING_WS_URL);
+        await loadNowPlayingPort();
+        if (this.stopped || this.socket) {
+            return;
+        }
+        const socket = new WebSocket(buildNowPlayingWsUrl());
         this.socket = socket;
 
         socket.onopen = () => {
